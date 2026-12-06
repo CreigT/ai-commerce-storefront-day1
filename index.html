@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Commerce Hub | Autonomous Storefront</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6366f1',
+            accent: '#10b981'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+    .modal { display: none; }
+    .modal.active { display: flex; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <!-- Navigation -->
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold">AI</div>
+          <span id="store-name" class="text-xl font-bold text-gray-900">AI Commerce Hub</span>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button id="cart-btn" class="relative p-2 text-gray-600 hover:text-primary">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+            <span id="cart-count" class="absolute -top-1 -right-1 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+          </button>
+          <button id="login-btn" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-indigo-700 transition">Get Access</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="gradient-bg text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h1 id="hero-title" class="text-4xl md:text-6xl font-bold mb-4">Fully Autonomous AI Commerce</h1>
+      <p id="hero-desc" class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto opacity-90">Specialized AI agents run every business function 24/7. You own it. They operate it.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button onclick="scrollToProducts()" class="px-8 py-4 bg-white text-primary font-semibold rounded-xl hover:bg-gray-100 transition text-lg">Explore Products</button>
+        <button onclick="showPaywall()" class="px-8 py-4 bg-accent text-white font-semibold rounded-xl hover:bg-emerald-600 transition text-lg">Unlock Premium $9/mo</button>
+      </div>
+      <div id="social-proof" class="mt-12 flex flex-wrap justify-center gap-6 text-sm opacity-80"></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">Why Autonomous AI Commerce?</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center p-6">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 text-primary text-2xl">24/7</div>
+          <h3 class="font-bold text-xl mb-2">Always On</h3>
+          <p class="text-gray-600">Agents monitor, optimize, and sell around the clock. No shifts, no vacations.</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4 text-accent text-2xl">∞</div>
+          <h3 class="font-bold text-xl mb-2">Scales Infinitely</h3>
+          <p class="text-gray-600">Add products, markets, or languages instantly. Agents handle the complexity.</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 text-purple-600 text-2xl">0</div>
+          <h3 class="font-bold text-xl mb-2">Zero Routine Ops</h3>
+          <p class="text-gray-600">You set variables. Agents run sales, support, inventory, finance, and compliance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-4">Today's AI-Generated Products</h2>
+      <p class="text-center text-gray-600 mb-12">Curated and priced by the Product Research & Pricing Agents</p>
+      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Agent Layers Teaser -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-8">Powered by 50+ Specialized Agents</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+        <div class="p-4 bg-gray-100 rounded-lg">CEO Agent</div>
+        <div class="p-4 bg-gray-100 rounded-lg">Sales Agent</div>
+        <div class="p-4 bg-gray-100 rounded-lg">Support Agent</div>
+        <div class="p-4 bg-gray-100 rounded-lg">Finance Agent</div>
+        <div class="p-4 bg-gray-100 rounded-lg">SEO Agent</div>
+        <div class="p-4 bg-gray-100 rounded-lg">Compliance Agent</div>
+        <div class="p-4 bg-gray-100 rounded-lg">Inventory Agent</div>
+        <div class="p-4 bg-gray-100 rounded-lg">+42 more</div>
+      </div>
+      <p class="mt-8 text-gray-600">Full architecture available in Premium. Deployed as modular, API-first, event-driven microservices.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p class="text-lg font-semibold mb-2" id="footer-name">AI Commerce Hub</p>
+      <p class="text-gray-400 mb-4">Autonomous AI Commerce Platform • Module 1 of many</p>
+      <p class="text-sm text-gray-500">Legal owner controls variables & emergency override only. All operations by AI agents.</p>
+    </div>
+  </footer>
+
+  <!-- Paywall Modal -->
+  <div id="paywall-modal" class="modal fixed inset-0 bg-black/50 items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-8 shadow-2xl">
+      <h3 id="paywall-title" class="text-2xl font-bold mb-4">Unlock Premium Access</h3>
+      <p id="paywall-message" class="text-gray-600 mb-6">Get full access for just $9/month.</p>
+      <form id="paywall-form" class="space-y-4">
+        <input type="email" required placeholder="Your email" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+        <button type="submit" class="w-full py-3 bg-accent text-white font-semibold rounded-lg hover:bg-emerald-600 transition">Subscribe Now - $9/mo</button>
+      </form>
+      <button onclick="closePaywall()" class="mt-4 w-full text-gray-500 hover:text-gray-700">Maybe later</button>
+      <p id="paywall-success" class="hidden mt-4 text-accent font-medium"></p>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar (simple) -->
+  <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-80 bg-white shadow-2xl transform translate-x-full transition-transform z-40 p-6 overflow-y-auto">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="text-xl font-bold">Cart</h3>
+      <button onclick="closeCart()" class="text-2xl">&times;</button>
+    </div>
+    <div id="cart-items" class="space-y-4 mb-6"></div>
+    <div class="border-t pt-4">
+      <p class="font-bold text-lg">Total: $<span id="cart-total">0</span></p>
+      <button onclick="checkout()" class="w-full mt-4 py-3 bg-primary text-white rounded-lg">Checkout (Simulated)</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    // Load config and render
+    document.addEventListener('DOMContentLoaded', () => {
+      const config = STORE_CONFIG;
+
+      document.getElementById('store-name').textContent = config.storeName;
+      document.getElementById('hero-title').textContent = config.tagline;
+      document.getElementById('hero-desc').textContent = config.heroDescription;
+      document.getElementById('footer-name').textContent = config.storeName;
+      document.title = config.storeName + ' | Autonomous AI Commerce';
+
+      // Social proof
+      const proofEl = document.getElementById('social-proof');
+      config.socialProof.forEach(text => {
+        const span = document.createElement('span');
+        span.className = 'bg-white/20 px-4 py-2 rounded-full';
+        span.textContent = text;
+        proofEl.appendChild(span);
+      });
+
+      // Products
+      const grid = document.getElementById('products-grid');
+      config.products.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-xl shadow-md overflow-hidden card-hover';
+        card.innerHTML = `
+          <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h3 class="font-bold text-lg mb-2">${product.name}</h3>
+            <p class="text-gray-600 text-sm mb-4">${product.description}</p>
+            <div class="flex justify-between items-center">
+              <span class="text-2xl font-bold ${product.price === 0 ? 'text-accent' : 'text-primary'}">
+                ${product.price === 0 ? 'FREE' : '$' + product.price}${product.isSubscription ? '/mo' : ''}
+              </span>
+              <button onclick="addToCart('${product.id}')" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-indigo-700 text-sm">
+                ${product.isPremium ? 'Unlock' : 'Get Free'}
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Paywall content
+      document.getElementById('paywall-title').textContent = config.paywall.title;
+      document.getElementById('paywall-message').textContent = config.paywall.message;
+      document.querySelector('#paywall-form button').textContent = config.paywall.cta;
+    });
+
+    let cart = [];
+    function addToCart(id) {
+      const product = STORE_CONFIG.products.find(p => p.id === id);
+      if (product.isPremium && !isPremiumUnlocked()) {
+        showPaywall();
+        return;
+      }
+      cart.push(product);
+      updateCart();
+      alert(product.name + ' added to cart!');
+    }
+
+    function isPremiumUnlocked() {
+      return localStorage.getItem('premium_unlocked') === 'true';
+    }
+
+    function updateCart() {
+      document.getElementById('cart-count').textContent = cart.length;
+      const itemsEl = document.getElementById('cart-items');
+      itemsEl.innerHTML = '';
+      let total = 0;
+      cart.forEach((item, i) => {
+        total += item.price;
+        itemsEl.innerHTML += `<div class="flex justify-between"><span>${item.name}</span><span>$${item.price}</span></div>`;
+      });
+      document.getElementById('cart-total').textContent = total;
+    }
+
+    function showPaywall() {
+      document.getElementById('paywall-modal').classList.add('active');
+    }
+    function closePaywall() {
+      document.getElementById('paywall-modal').classList.remove('active');
+    }
+
+    document.getElementById('paywall-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      localStorage.setItem('premium_unlocked', 'true');
+      document.getElementById('paywall-success').textContent = STORE_CONFIG.paywall.successMessage;
+      document.getElementById('paywall-success').classList.remove('hidden');
+      setTimeout(closePaywall, 2000);
+    });
+
+    document.getElementById('login-btn').addEventListener('click', showPaywall);
+    document.getElementById('cart-btn').addEventListener('click', () => {
+      document.getElementById('cart-sidebar').classList.remove('translate-x-full');
+    });
+    function closeCart() {
+      document.getElementById('cart-sidebar').classList.add('translate-x-full');
+    }
+
+    function checkout() {
+      if (cart.length === 0) return alert('Cart empty');
+      alert('Checkout simulated! In production, this connects to Stripe / Payment Agent.');
+      cart = [];
+      updateCart();
+      closeCart();
+    }
+
+    function scrollToProducts() {
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
